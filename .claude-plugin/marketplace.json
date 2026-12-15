@@ -1,0 +1,14 @@
+{
+  "name": "skills-for-dev-skills-catalog",
+  "description": "Build and test coding-agent skills from a brief, with an offline project generator, MCP, Docker, marketplace integration and reproducible ZIPs.",
+  "owner": {
+    "name": "Saddam Al-Slfi"
+  },
+  "plugins": [
+    {
+      "name": "skills-for-dev-skills",
+      "source": "./",
+      "description": "Build, test and package reusable coding-agent skills from a task brief, including domain helpers, a portable SKILL.md, and optional MCP and marketplace integrations. Use for developing new agent skills or preparing an existing one for distribution. بناء مهارات وكلاء البرمجة وتغليفها."
+    }
+  ]
+}

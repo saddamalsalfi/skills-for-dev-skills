@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "skills-for-dev-skills": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "skills-for-dev-skills:local"
+      ]
+    }
+  }
+}

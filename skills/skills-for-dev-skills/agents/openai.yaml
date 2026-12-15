@@ -1,0 +1,8 @@
+interface:
+  display_name: "Build Coding Agent Skills"
+  short_description: "Build, test and package portable coding-agent skills"
+  default_prompt: "Use $skills-for-dev-skills. Build an agent skill for reviewing architecture decisions, implement any necessary helpers, test it, and prepare both ZIPs without publishing."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+policy:
+  allow_implicit_invocation: true

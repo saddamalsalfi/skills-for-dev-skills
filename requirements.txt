@@ -1,0 +1,2 @@
+# Optional MCP server and its smoke-test client; not needed for the Agent Skill.
+mcp==1.30.0

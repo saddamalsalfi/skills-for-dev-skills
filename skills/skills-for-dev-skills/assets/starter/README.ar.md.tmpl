@@ -1,0 +1,36 @@
+# @@TITLE_AR@@
+
+[English](README.md) · [ملف المهارة](skills/@@SLUG@@/SKILL.md) · [الرخصة](LICENSE)
+
+@@DESC_AR@@
+
+**جرّب هذا الطلب:** @@EXAMPLE_AR@@
+
+## التثبيت والاستخدام
+
+انسخ مجلد `skills/@@SLUG@@/` كاملًا إلى `.agents/skills/` في مشروع Codex أو `.claude/skills/` في مشروع Claude Code. اكتشف المهارة من مستودعها المحلي بالأمر `npx skills add . --list`. بعد النشر استخدم اسم المستودع الفعلي بدل `OWNER/REPO` في `npx skills add OWNER/REPO --skill @@SLUG@@`. لا يحتاج التثبيت بهذه الطريقة إلى خادم MCP.
+
+## خيارات التشغيل
+
+- **Python 3.12:** أنشئ بيئة باستخدام `python -m venv .venv`. فعّلها بواسطة `.venv\Scripts\Activate.ps1` في PowerShell أو `. .venv/bin/activate` في صدفة POSIX. ثبّت الاعتماديات بالأمر `python -m pip install -r requirements.txt` ثم اختبر `python tests/smoke_mcp.py`. يطلق عميل stdio مفسّر البيئة بالمسار المطلق مع المسار المطلق إلى `server.py`.
+- **Docker:** نفّذ `docker build -t @@SLUG@@:local .` ثم أضف مدخل الخادم من [mcp.json](mcp.json) إلى عميلك من دون حذف المداخل الأخرى. لاختبار الحاوية من البيئة السابقة: `python tests/smoke_mcp.py --docker`.
+- **خادم بعيد خاص:** شغّل `python server.py --transport streamable-http --port 8000` على الخادم، ثم افتح من جهازك نفقًا بـ`ssh -N -L 127.0.0.1:18000:127.0.0.1:8000 USER@HOST`. اتصل بعنوان `http://127.0.0.1:18000/mcp`. أوقف النفق والخادم عند الانتهاء. لا تنشر منفذ HTTP مباشرة.
+- **Claude وCursor وGlama:** افحص الإضافة بواسطة `claude plugin validate . --strict` وجرّبها بـ`claude --plugin-dir .`. بعد نشر المستودع أضفه باستخدام `claude plugin marketplace add OWNER/REPO` ثم `claude plugin install @@SLUG@@@@AT@@@@MARKET@@`. يمكن نسخ [قاعدة Cursor](rules/@@SLUG@@.mdc) إلى `.cursor/rules/`. يعرّف [glama.json](glama.json) المشرف ولا ينشر الخادم.
+
+يتيح MCP قراءة التعليمات والمراجع عبر الموارد أو الأداة `get_guidelines`؛ لا يشغّل سكربتات المهارة على جهاز العميل.
+
+## الحزم والنشر
+
+```sh
+python tools/package_skill.py
+python tools/package_skill.py --check dist/@@SLUG@@.zip
+python tools/package_skill.py --source
+python tools/package_skill.py --source --check dist/@@SLUG@@-source.zip
+```
+
+الملف الأول المضغوط للعميل، والثاني للمستودع. فكّ الثاني في مستودع مستقل مع الملفات المخفية، وراجع قائمة الملفات في [release.json](release.json). تحقّق من الوجهة والفرع قبل الدفع ومن تطابق الالتزام بعده. اضبط **About** و**Topics** على GitHub واقرأهما بعد الحفظ؛ إضافتهما إلى هذا الملف لا تغيّر إعدادات GitHub.
+
+**الوصف المقترح:** @@ABOUT@@  
+**الموضوعات:** @@TOPICS@@
+
+يعتمد [skills.sh](https://skills.sh/docs/faq) على التثبيت من المستودع المنشور؛ ويستقبل [agentskills.in](https://www.agentskills.in/) رابط المستودع العام. إنشاء الحزمة لا يساوي إدراجها في الدليل.

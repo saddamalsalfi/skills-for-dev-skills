@@ -1,0 +1,32 @@
+# @@TITLE@@
+
+[العربية](README.ar.md) · [Skill](skills/@@SLUG@@/SKILL.md) · [License](LICENSE)
+
+@@DESC@@
+
+**Try it:** @@EXAMPLE@@
+
+## Install the skill
+
+Copy the entire `skills/@@SLUG@@/` directory into the target project's `.agents/skills/` (Codex) or `.claude/skills/` (Claude Code). Or from this checkout run `npx skills add . --list`; expect one skill, `@@SLUG@@`. After publishing, users can run `npx skills add OWNER/REPO --skill @@SLUG@@` with the actual repository. The native skill does not require MCP.
+
+## Optional integrations
+
+- **Python 3.12 / stdio:** create a venv (`python -m venv .venv`), activate it, then run `python -m pip install -r requirements.txt` and `python tests/smoke_mcp.py`. Configure a client to launch the absolute venv Python with the absolute path to `server.py`. Stdio waits for protocol messages; it is not a web page.
+- **Docker:** build `docker build -t @@SLUG@@:local .`; merge the server in [mcp.json](mcp.json) into the client's existing `mcpServers`. It runs read-only over stdio without network or mounts. With the venv active, test `python tests/smoke_mcp.py --docker`.
+- **Private remote HTTP:** run `python server.py --transport streamable-http --port 8000` on the SSH host. In another terminal on the client use `ssh -N -L 127.0.0.1:18000:127.0.0.1:8000 USER@HOST`; connect to `http://127.0.0.1:18000/mcp`. Stop both with Ctrl+C. No public web service or built-in public authentication is configured.
+- **Claude plugin:** run `claude plugin validate . --strict`; try `claude --plugin-dir .` from the checkout. After publication add the actual repository via `claude plugin marketplace add OWNER/REPO`, then `claude plugin install @@SLUG@@@@AT@@@@MARKET@@`. The plugin loads the skill, not the optional server.
+- **Cursor / Glama:** the [Cursor rule](rules/@@SLUG@@.mdc) can be copied to `.cursor/rules/`. [glama.json](glama.json) identifies the maintainer; it does not submit the server for listing.
+
+The server exposes the entrypoint and each bundled reference as Markdown resources, or via `get_guidelines` with a named document key. It does not execute skill scripts on callers' machines.
+
+## Package and publish
+
+Run `python tools/package_skill.py` for `dist/@@SLUG@@.zip` (skill upload), and `python tools/package_skill.py --source` for `dist/@@SLUG@@-source.zip` (GitHub repository). Verify with the same command plus `--check PATH_TO_ZIP`. Both archives use explicit file lists in [release.json](release.json). Add new public files there before building.
+
+Extract the source ZIP into the intended standalone checkout, **including dotfiles**. Before pushing, confirm the owner/repository, branch, visibility and clean diff. Never replace the parent workspace's remote. After an authorized push, compare the remote commit with local HEAD; then set and read back GitHub About and Topics separately. A README edit does not change either field.
+
+**Suggested About:** @@ABOUT@@  
+**Topics:** @@TOPICS@@
+
+[skills.sh](https://skills.sh/docs/faq) tracks installs from a published repository; [agentskills.in](https://www.agentskills.in/) accepts a public repository URL. A local build is not an accepted listing.

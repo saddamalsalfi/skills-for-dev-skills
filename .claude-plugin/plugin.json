@@ -1,0 +1,9 @@
+{
+  "name": "skills-for-dev-skills",
+  "description": "Build, test and package reusable coding-agent skills from a task brief, including domain helpers, a portable SKILL.md, and optional MCP and marketplace integrations. Use for developing new agent skills or preparing an existing one for distribution. بناء مهارات وكلاء البرمجة وتغليفها.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": {
+    "name": "Saddam Al-Slfi"
+  }
+}

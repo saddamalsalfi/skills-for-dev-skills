@@ -1,0 +1,27 @@
+{
+  "slug": "review-decision-records",
+  "title": "Review Architecture Decisions",
+  "title_ar": "مراجعة سجلات القرارات المعمارية",
+  "description": "Audit architecture decision records for missing context, conflicting status and undocumented consequences. Use when reviewing ADRs; do not use to invent new decisions.",
+  "description_ar": "تدقّق سجلات القرارات المعمارية بحثًا عن نقص السياق أو تعارض الحالة أو غياب العواقب، دون اختلاق قرارات جديدة.",
+  "example": "Audit the ADRs in docs/decisions and identify conflicting status with file paths.",
+  "example_ar": "دقّق سجلات القرارات وحدّد حالات التعارض مع مسارات الملفات من دون تعديلها.",
+  "ui_summary": "Review ADR evidence, status and consequences",
+  "author": "Example Maintainer",
+  "maintainer": "example-maintainer",
+  "license_id": "MIT",
+  "about": "Agent skill for evidence-based reviews of architecture decision records.",
+  "topics": [
+    "agent-skills",
+    "architecture-decision-records",
+    "software-architecture"
+  ],
+  "workflow": [
+    "Identify the requested records. Read each status, date, context, decision and consequences. Keep records unchanged in audit mode.",
+    "When a later record appears to replace an earlier one, follow [status review](references/status-review.md). Report missing links and disagreements instead of changing the accepted decision.",
+    "Return findings by impact, citing paths and exact status fields; separate inferred relationships from explicit supersession. If no findings exist, report the examined records."
+  ],
+  "references": {
+    "status-review": "# Review status transitions\n\nAn accepted ADR and a newer proposed alternative are not a contradiction. Mark a record as superseded only if an explicit link or decision records that transition. Cite both paths; if the evidence is incomplete, ask which record is authoritative."
+  }
+}

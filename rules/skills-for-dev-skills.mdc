@@ -1,0 +1,8 @@
+---
+description: "Build, test and package reusable coding-agent skills from a task brief, including domain helpers, a portable SKILL.md, and optional MCP and marketplace integrations. Use for developing new agent skills or preparing an existing one for distribution. بناء مهارات وكلاء البرمجة وتغليفها."
+alwaysApply: false
+---
+
+Use the installed skills-for-dev-skills skill for the full workflow.
+
+Use this skill when the deliverable is another agent skill, not when the user only wants that skill's underlying task performed. Produce the working files in the requested directory. Do not publish, install globally or edit a remote as a side effect of building.
